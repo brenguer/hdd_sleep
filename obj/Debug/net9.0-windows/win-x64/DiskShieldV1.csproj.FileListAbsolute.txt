@@ -1,0 +1,12 @@
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\DiskShieldV1.csproj.AssemblyReference.cache
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\Avalonia\Resources.Inputs.cache
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\Avalonia\resources
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\DiskShieldV1.GeneratedMSBuildEditorConfig.editorconfig
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\DiskShieldV1.AssemblyInfoInputs.cache
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\DiskShieldV1.AssemblyInfo.cs
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\DiskShieldV1.csproj.CoreCompileInputs.cache
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\Avalonia\references
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\Avalonia\original.dll
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\Avalonia\original.pdb
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\Avalonia\original.ref.dll
+G:\5PYTHON\Portfólio\HDD_Sleep\DiskShieldV1\obj\Debug\net9.0-windows\win-x64\refint\DiskShieldV1.dll

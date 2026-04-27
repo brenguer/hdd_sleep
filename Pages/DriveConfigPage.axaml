@@ -1,0 +1,54 @@
+<UserControl
+    x:Class="DiskShieldV1.Pages.DriveConfigPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:pages="using:DiskShieldV1.Pages"
+    xmlns:models="using:DiskShieldV1.Models"
+    x:DataType="pages:DriveConfigPage"
+    Background="Transparent">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox x:Name="DriveList" Grid.Column="0" Margin="12" ItemsSource="{Binding ViewModel.MechanicalDrives}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:DriveConfig">
+                    <StackPanel Margin="12,12,0,12">
+                        <TextBlock Text="{Binding DisplayName}" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding DriveLetter}" FontSize="12" Foreground="#888888"/>
+                        <TextBlock Text="{Binding TotalSpace}" FontSize="12" Foreground="#888888"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Column="1" Margin="24">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="48"/>
+                <StackPanel Margin="16,0,0,0">
+                    <TextBlock Text="Disk / Target" FontSize="14" Foreground="#888888"/>
+                    <TextBlock Text="{Binding ElementName=DriveList, Path=SelectedItem.DisplayName, FallbackValue='Select a drive'}" FontSize="20" FontWeight="Bold" x:CompileBindings="False"/>
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Text="Idle Timeout (Minutes)" Margin="0,32,0,8" FontSize="16"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
+                <Button Content="-" Background="#FFD700" Foreground="Black" Width="36" Height="36" FontSize="18" Click="DecrementTimeout_Click" CornerRadius="4"/>
+                <TextBox x:Name="TimeoutMinutesTextBox" Text="{Binding ElementName=DriveList, Path=SelectedItem.IdleTimeoutMinutes, Mode=TwoWay}" Width="80" TextAlignment="Center" VerticalAlignment="Center"/>
+                <Button Content="+" Background="#FFD700" Foreground="Black" Width="36" Height="36" FontSize="18" Click="IncrementTimeout_Click" CornerRadius="4"/>
+            </StackPanel>
+            <TextBlock Text="⚠️ Applies globally to all mechanical disks in Power Scheme." Foreground="#888888" Margin="0,8,0,0" FontSize="12"/>
+
+            <CheckBox Content="Block Application Wake" IsChecked="{Binding ElementName=DriveList, Path=SelectedItem.BlockWakeEnabled, Mode=TwoWay}" Margin="0,24,0,0" FontSize="16"/>
+            <TextBlock Text="Prevent apps from waking this drive from a stopped state." Foreground="#888888" Margin="32,0,0,0"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,32,0,0">
+                <Button Content="Apply Settings" Click="ApplyChanges_Click" Height="36" Background="#4CD964" Foreground="Black"/>
+                <Button Content="💤 Force Spin Down Now" Click="ForceSpinDown_Click" Height="36" Background="#2196F3" Foreground="Black" CornerRadius="4"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

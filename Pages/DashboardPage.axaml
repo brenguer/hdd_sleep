@@ -1,0 +1,48 @@
+<UserControl
+    x:Class="DiskShieldV1.Pages.DashboardPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:DiskShieldV1.Controls"
+    xmlns:pages="using:DiskShieldV1.Pages"
+    xmlns:models="using:DiskShieldV1.Models"
+    x:DataType="pages:DashboardPage"
+    Background="Transparent">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,32,0,0">
+            <TextBlock Text="&#xEA18;" FontFamily="Segoe MDL2 Assets" FontSize="32" Foreground="#4CD964"/>
+            <TextBlock Text="System Healthy" FontSize="32" FontWeight="Bold" Foreground="#4CD964" Margin="16,0,0,0"/>
+        </StackPanel>
+        
+        <ToggleSwitch Grid.Row="1" IsChecked="{Binding ViewModel.AppState.GlobalSleepEnabled, Mode=TwoWay}" HorizontalAlignment="Center" Margin="0,32">
+            <ToggleSwitch.Content>
+                <TextBlock Text="Global Sleep Enable" FontSize="18"/>
+            </ToggleSwitch.Content>
+        </ToggleSwitch>
+        
+        <Grid Grid.Row="2" Margin="48" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <ItemsControl ItemsSource="{Binding ViewModel.MechanicalDrives}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:DriveConfig">
+                        <controls:CircularGauge DisplayName="{Binding DisplayName}" 
+                                               IdleTimeoutMinutes="{Binding IdleTimeoutMinutes}" 
+                                               StatusMessage="{Binding StatusMessage}"
+                                               Subtext="{Binding DriveLetter}" Margin="32,0">
+                        </controls:CircularGauge>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+    </Grid>
+</UserControl>

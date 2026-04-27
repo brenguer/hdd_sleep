@@ -1,0 +1,49 @@
+<Page
+    x:Class="DiskShieldV1.Pages.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:DiskShieldV1.Controls"
+    Background="Transparent">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Status Header -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,32,0,0">
+            <FontIcon Glyph="&#xEA18;" FontSize="32" Foreground="#4CD964"/>
+            <TextBlock Text="System Healthy" FontSize="32" FontWeight="Bold" Foreground="#4CD964" Margin="16,0,0,0"/>
+        </StackPanel>
+        
+        <!-- Toggle -->
+        <ToggleSwitch Grid.Row="1" IsOn="{Binding ViewModel.AppState.GlobalSleepEnabled, Mode=TwoWay}" HorizontalAlignment="Center" Margin="0,32">
+            <ToggleSwitch.Header>
+                <TextBlock Text="Global Sleep Enable" FontSize="18"/>
+            </ToggleSwitch.Header>
+        </ToggleSwitch>
+        
+        <!-- Dynamic Gauges via ItemsControl -->
+        <Grid Grid.Row="2" Padding="48" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <ItemsControl ItemsSource="{Binding ViewModel.MechanicalDrives}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VariableSizedWrapGrid Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:CircularGauge DisplayName="{Binding DisplayName}" 
+                                               IdleTimeoutMinutes="{Binding IdleTimeoutMinutes}" 
+                                               StatusMessage="{Binding StatusMessage}"
+                                               Subtext="{Binding DriveLetter}" Margin="32,0">
+                            <!-- No internal TextBlocks, use Data Binding correctly -->
+                        </controls:CircularGauge>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+    </Grid>
+</Page>

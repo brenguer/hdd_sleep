@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "DiskShieldV1 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "DiskShieldV1 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

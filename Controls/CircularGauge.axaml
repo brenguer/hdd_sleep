@@ -1,0 +1,20 @@
+<UserControl x:Class="DiskShieldV1.Controls.CircularGauge"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:CompileBindings="False"
+             x:Name="RootScope">
+    <Grid>
+        <Ellipse Width="200" Height="200" Fill="#2C2C2E" Stroke="#3D3D41"/>
+        <Border Background="#1e1e1e" ClipToBounds="True">
+            <Grid>
+                <StackPanel Margin="12,8">
+                    <TextBlock Text="{Binding DisplayName, ElementName=RootScope}" FontWeight="SemiBold" FontSize="14"/>
+                    <TextBlock x:Name="TimeText" Text="0h:05 min" FontSize="28" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Subtext, ElementName=RootScope}" FontSize="14" Foreground="#888888" Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding StatusMessage, ElementName=RootScope}" FontSize="12" Foreground="#888888" HorizontalAlignment="Center" Margin="0,8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Path x:Name="GaugeArc" Data="M 100,0 A 100,100 0 0,1 -100,0 Z" StrokeThickness="12" Stroke="#4CD964"/>
+    </Grid>
+</UserControl>

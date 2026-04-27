@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DiskShieldV1.MainWindow"
+        Title="DiskShieldV1"
+        Width="800" Height="600"
+        ExtendClientAreaToDecorationsHint="True">
+    
+    <SplitView x:Name="NavView" IsPaneOpen="True" DisplayMode="CompactInline" OpenPaneLength="200" CompactPaneLength="48">
+        <SplitView.Pane>
+            <StackPanel Margin="0,32,0,0">
+                <Button x:Name="MenuButton" Content="&#xE700;" FontFamily="Segoe MDL2 Assets" Width="48" Height="48" Background="Transparent" Click="MenuButton_Click"/>
+                <ListBox x:Name="MenuListBox" SelectionChanged="MenuListBox_SelectionChanged">
+                    <ListBoxItem Tag="dashboard">
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets"/>
+                            <TextBlock Text="Dashboard"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="driveconfig">
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets"/>
+                            <TextBlock Text="Drive Config"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="logs">
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets"/>
+                            <TextBlock Text="Logs"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="settings">
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets"/>
+                            <TextBlock Text="Settings"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                </ListBox>
+            </StackPanel>
+        </SplitView.Pane>
+        <SplitView.Content>
+            <Border Margin="0,32,0,0">
+                <ContentControl x:Name="NavFrame"/>
+            </Border>
+        </SplitView.Content>
+    </SplitView>
+</Window>
